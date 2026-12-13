@@ -1,6 +1,7 @@
 import { spawn } from 'child_process';
 import chokidar from 'chokidar';
 import http from 'http';
+import { createRequire } from 'module';
 import path from 'path';
 import { CONTENT_DIR, SOLUTIONS_DIR } from '../src/lib/constants';
 
@@ -50,10 +51,10 @@ async function watchContent() {
   // Start Next.js dev server as a child process. `--webpack` must match the
   // `dev` script: Next 16 defaults to Turbopack, which errors out on the
   // webpack config in next.config.ts.
-  const nextProc = spawn('npx', ['next', 'dev', '--webpack'], {
+  const nextBin = createRequire(import.meta.url).resolve('next/dist/bin/next');
+  const nextProc = spawn(process.execPath, [nextBin, 'dev', '--webpack'], {
     stdio: 'inherit',
     env: { ...process.env, NEXT_PUBLIC_WATCH_RELOAD: '1' },
-    shell: process.platform === 'win32',
   });
 
   const cleanup = (signal: NodeJS.Signals) => {

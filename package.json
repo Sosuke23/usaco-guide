@@ -39,7 +39,7 @@
     "algoliasearch": "^5.48.0",
     "axios": "^1.20.0",
     "bad-words": "^4.0.0",
-    "better-sqlite3": "^12.6.2",
+    "better-sqlite3": "^13.2.0",
     "classnames": "^2.5.1",
     "dayjs": "^1.11.13",
     "easymde": "^2.20.0",
