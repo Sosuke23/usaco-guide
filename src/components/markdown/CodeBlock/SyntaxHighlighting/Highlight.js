@@ -224,7 +224,6 @@ var Highlight =
         var output = _extends({}, rest, {
           className: 'token-line',
           style: undefined,
-          key: undefined,
         });
 
         var themeDict = this$1.getThemeDict(this$1.props);
@@ -238,10 +237,6 @@ var Highlight =
             output.style !== undefined
               ? _extends({}, output.style, style)
               : style;
-        }
-
-        if (key !== undefined) {
-          output.key = key;
         }
 
         if (className) {
@@ -298,7 +293,6 @@ var Highlight =
           className: 'token ' + token.types.join(' '),
           children: token.content,
           style: this$1.getStyleForToken(token),
-          key: undefined,
         });
 
         if (style !== undefined) {
@@ -306,10 +300,6 @@ var Highlight =
             output.style !== undefined
               ? _extends({}, output.style, style)
               : style;
-        }
-
-        if (key !== undefined) {
-          output.key = key;
         }
 
         if (className) {

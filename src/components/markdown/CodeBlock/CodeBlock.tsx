@@ -213,7 +213,7 @@ class CodeBlock extends React.Component<
             --maxLines;
             return (
               // press to show code snip
-              <Line key={i} {...getLineProps({ line, key: i })}>
+              <Line key={i} {...getLineProps({ line })}>
                 <LineNo data-line-number={'..'} />
                 <LineSnip>
                   <CodeSnipButton
@@ -254,7 +254,7 @@ class CodeBlock extends React.Component<
         curSnip < codeSnips.length && i == codeSnips[curSnip].end - 1;
       --maxLines;
       return (
-        <Line key={i} {...getLineProps({ line, key: i })}>
+        <Line key={i} {...getLineProps({ line })}>
           <LineNo data-line-number={i + delta} />
           {isFirst || isLast ? (
             <LineSnip>
@@ -275,7 +275,7 @@ class CodeBlock extends React.Component<
           )}
           <LineContent>
             {line.map((token, key) => (
-              <span key={key} {...getTokenProps({ token, key })} />
+              <span key={key} {...getTokenProps({ token })} />
             ))}
           </LineContent>
         </Line>
