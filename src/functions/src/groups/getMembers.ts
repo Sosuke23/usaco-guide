@@ -1,12 +1,7 @@
-import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth, GetUsersResult } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { GroupData } from '../../../models/groups/groups';
-
-if (getApps().length === 0) {
-  initializeApp();
-}
+import { getFirebaseApp, getFirestore } from '../firebase';
 
 interface GetMembersRequest {
   groupId: string;
@@ -49,7 +44,7 @@ export default onCall<GetMembersRequest>(async request => {
     ...groupData.adminIds,
     ...groupData.memberIds,
   ];
-  const auth = getAuth();
+  const auth = getAuth(getFirebaseApp());
   const getUserPromises: Promise<GetUsersResult>[] = [];
 
   // getUsers limits to 100, which a group could theoretically exceed

@@ -1,6 +1,6 @@
-import { getFirestore } from 'firebase-admin/firestore';
 import { HttpsError } from 'firebase-functions/v2/https';
 import { JoinGroupLink } from '../../../../models/groups/groups';
+import { getFirestore } from '../../firebase';
 
 export default async function getJoinKeyData(
   key: string

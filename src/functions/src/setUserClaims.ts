@@ -1,10 +1,6 @@
-import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
-
-if (getApps().length === 0) {
-  initializeApp();
-}
+import { getFirebaseApp } from './firebase';
 
 interface SetUserClaimsRequest {
   target: string;
@@ -21,7 +17,7 @@ export default onCall<SetUserClaimsRequest>(async request => {
     throw new HttpsError('unauthenticated', 'Caller must be logged in.');
   }
 
-  const auth = getAuth();
+  const auth = getAuth(getFirebaseApp());
   const caller = await auth.getUser(callerUid);
 
   if (

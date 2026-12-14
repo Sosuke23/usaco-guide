@@ -1,7 +1,7 @@
-import { getApps, initializeApp } from 'firebase-admin/app';
-import { FieldValue, getFirestore } from 'firebase-admin/firestore';
+import { FieldValue } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { GroupData } from '../../../models/groups/groups';
+import { getFirestore } from '../firebase';
 import getMembershipKey from './utils/getMembershipKey';
 import getPermissionLevel from './utils/getPermissionLevel';
 
@@ -9,10 +9,6 @@ interface UpdateMemberPermissionsArgs {
   groupId: string;
   targetUid: string;
   newPermissionLevel: 'OWNER' | 'ADMIN' | 'MEMBER';
-}
-
-if (getApps().length === 0) {
-  initializeApp();
 }
 
 export default onCall<UpdateMemberPermissionsArgs>(async request => {

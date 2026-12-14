@@ -64,7 +64,7 @@ export default function TopNavigationBar({
       name: 'USACO IDE',
       description:
         'A realtime collaborative online IDE designed for competitive programming and USACO.',
-      href: 'https://ide.usaco.guide/',
+      href: 'http://localhost:5173/',
       icon: CommandLineIcon,
     },
     {

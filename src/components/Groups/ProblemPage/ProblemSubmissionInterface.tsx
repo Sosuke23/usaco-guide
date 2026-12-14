@@ -172,7 +172,7 @@ export default function ProblemSubmissionInterface({
           All problems submitted through this website use standard input/output.
           When using Java, make sure to name your class Main. You can use{' '}
           <a
-            href="https://ide.usaco.guide/"
+            href="http://localhost:5173/"
             target="_blank"
             rel="noreferrer"
             className="underline"

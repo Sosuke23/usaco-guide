@@ -1,16 +1,11 @@
-import { getApps, initializeApp } from 'firebase-admin/app';
 import {
   getAuth,
   GetUsersResult,
   UserIdentifier,
   UserRecord,
 } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
-
-if (getApps().length === 0) {
-  initializeApp();
-}
+import { getFirebaseApp, getFirestore } from './firebase';
 
 interface GetUsersRequest {
   users: ({ uid: string } | { email: string })[];
@@ -27,7 +22,7 @@ export default onCall<GetUsersRequest>(async request => {
     );
   }
 
-  const auth = getAuth();
+  const auth = getAuth(getFirebaseApp());
   const caller = await auth.getUser(callerUid);
 
   const classesPermissions = await getFirestore()

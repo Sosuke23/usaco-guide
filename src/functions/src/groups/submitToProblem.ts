@@ -1,12 +1,7 @@
-import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
 import { onDocumentWritten } from 'firebase-functions/v2/firestore';
 import { FirebaseSubmission as Submission } from '../../../models/groups/problem';
-
-if (getApps().length === 0) {
-  initializeApp();
-}
+import { getFirebaseApp, getFirestore } from '../firebase';
 
 export default onDocumentWritten(
   'groups/{groupId}/posts/{postId}/problems/{problemId}/submissions/{submissionId}',
@@ -28,7 +23,7 @@ export default onDocumentWritten(
 
       if (groupData && groupData.memberIds.includes(uid)) {
         const problemDoc = await problemRef.get();
-        const userAuth = await getAuth().getUser(uid);
+        const userAuth = await getAuth(getFirebaseApp()).getUser(uid);
         await db.runTransaction(async transaction => {
           const userDoc = await transaction.get(userRef);
           if (!problemDoc.exists) {

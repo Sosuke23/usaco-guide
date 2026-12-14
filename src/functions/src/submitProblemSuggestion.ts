@@ -1,5 +1,4 @@
 import axios from 'axios';
-import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import prettier from 'prettier';
@@ -10,6 +9,7 @@ import {
   ProblemDifficulty,
   ProblemMetadata,
 } from '../../models/problem';
+import { getFirebaseApp } from './firebase';
 import { githubIssueToken } from './secrets';
 
 const problemSuggestionReviewers = {
@@ -20,10 +20,6 @@ const problemSuggestionReviewers = {
   plat: [],
   adv: [],
 };
-
-if (getApps().length === 0) {
-  initializeApp();
-}
 
 interface SubmitProblemSuggestionRequest {
   name: string;
@@ -50,7 +46,7 @@ const submitProblemSuggestion = onCall<SubmitProblemSuggestionRequest>(
       );
     }
 
-    const _submitterName = await getAuth()
+    const _submitterName = await getAuth(getFirebaseApp())
       .getUser(callerUid)
       .then(userRecord => userRecord.displayName);
 

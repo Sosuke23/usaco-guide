@@ -1,13 +1,19 @@
 import firestore from '@google-cloud/firestore';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 
-const backupsClient = new firestore.v1.FirestoreAdminClient();
+let backupsClient:
+  | InstanceType<typeof firestore.v1.FirestoreAdminClient>
+  | undefined;
 
 export default onSchedule(
   {
     schedule: 'every 24 hours',
   },
   _event => {
+    // Instantiate lazily so functions that import index.ts do not eagerly load gRPC on cold start.
+    if (!backupsClient) {
+      backupsClient = new firestore.v1.FirestoreAdminClient();
+    }
     const bucket = 'gs://backups.usaco.guide';
     const projectId = process.env.GCP_PROJECT || process.env.GCLOUD_PROJECT;
     const databaseName = backupsClient.databasePath(projectId, '(default)');

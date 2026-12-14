@@ -1,12 +1,7 @@
 import axios from 'axios';
-import { getApps, initializeApp } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
+import { getFirestore } from './firebase';
 import { githubIssueToken } from './secrets';
-
-if (getApps().length === 0) {
-  initializeApp();
-}
 
 interface SubmitContactFormRequest {
   name: string;

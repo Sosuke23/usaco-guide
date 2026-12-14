@@ -383,7 +383,7 @@ export default function IndexPage({ teamImages }: IndexPageProps): JSX.Element {
               title="USACO IDE"
               icon={CommandLineIcon}
               iconClasses="from-orange-400 to-pink-600"
-              url="https://ide.usaco.guide/"
+              url="http://localhost:5173/"
             >
               A realtime collaborative online IDE designed for competitive
               programming and USACO.

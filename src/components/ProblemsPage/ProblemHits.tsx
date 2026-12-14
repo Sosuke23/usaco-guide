@@ -227,7 +227,7 @@ function ProblemHit({ hit }: ProblemHitProps) {
         {isUsaco(problem.source) && (
           <>
             <a
-              href={`https://ide.usaco.guide/usaco/${problem.uniqueId.substring(
+              href={`http://localhost:5173/usaco/${problem.uniqueId.substring(
                 problem.uniqueId.indexOf('-') + 1
               )}`}
               target="_blank"

@@ -1,14 +1,9 @@
-import { getApps, initializeApp } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
 import { onCall } from 'firebase-functions/v2/https';
+import { getFirestore } from '../firebase';
 import getJoinKeyData from './utils/getJoinKeyData';
 
 interface submitToProblemArgs {
   key: string;
-}
-
-if (getApps().length === 0) {
-  initializeApp();
 }
 
 export default onCall<submitToProblemArgs>(async request => {

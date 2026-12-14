@@ -115,7 +115,7 @@ export default function ProblemsListItemDropdown(
             {isUsaco(problem.source) && (
               <a
                 className="block w-full px-4 py-2 text-left text-sm font-normal! text-gray-700! hover:bg-gray-100! hover:text-gray-900! focus:outline-hidden dark:text-gray-300! dark:hover:bg-gray-800!"
-                href={`https://ide.usaco.guide/usaco/${problem.uniqueId.substring(
+                href={`http://localhost:5173//usaco/${problem.uniqueId.substring(
                   problem.uniqueId.indexOf('-') + 1
                 )}`}
                 target="_blank"
