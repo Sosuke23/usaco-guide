@@ -113,17 +113,13 @@ export default function ContactUsSlideover({
         setLocation(`Solution: ${activeModule.title}`);
       } else setLocation('');
     }
-  }, [markdownContext?.markdownLayoutInfo]);
+  }, [defaultLocation, markdownContext?.markdownLayoutInfo]);
 
   const firebaseUser = useFirebaseUser();
   useEffect(() => {
     if (!firebaseUser) return;
-    if (email === '') {
-      setEmail(firebaseUser.email!);
-    }
-    if (name === '') {
-      setName(firebaseUser.displayName!);
-    }
+    setEmail(prev => (prev === '' ? firebaseUser.email! : prev));
+    setName(prev => (prev === '' ? firebaseUser.displayName! : prev));
   }, [firebaseUser]);
 
   React.useEffect(() => {

@@ -15,7 +15,7 @@ export default function EditJoinLinkModal({
 }: {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (link: JoinGroupLink | null) => any;
+  onSave: (link: JoinGroupLink | null) => void;
   link: JoinGroupLink;
 }) {
   const [link, setLink] = React.useState<JoinGroupLink>(initialLink);

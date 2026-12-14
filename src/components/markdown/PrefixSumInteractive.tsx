@@ -19,7 +19,7 @@ const PrefixSumInteractive = ({ demo2 = false }) => {
   const [highlightRect, setHighlightRect] = React.useState<number[] | null>(
     null
   );
-  const [rectangles, setRectangles] = React.useState<any[]>([]);
+  const [rectangles, setRectangles] = React.useState<number[][]>([]);
 
   const renderCell = (i, j, v) => {
     const classes = [

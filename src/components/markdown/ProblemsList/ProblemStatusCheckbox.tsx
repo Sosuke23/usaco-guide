@@ -1,4 +1,4 @@
-import Tippy from '@tippyjs/react';
+import Tippy, { TippyProps } from '@tippyjs/react';
 import { useContext, useRef, useState } from 'react';
 import ConfettiContext from '../../../context/ConfettiContext';
 import { useDarkMode } from '../../../context/DarkModeContext';
@@ -86,6 +86,7 @@ const ProgressDropdown = ({ onProgressSelected, currentProgress }) => {
       {PROBLEM_PROGRESS_OPTIONS.map(progress => (
         <li
           role="option"
+          aria-selected={progress === currentProgress}
           className={`${
             activeProgress === progress
               ? 'bg-indigo-600 text-white dark:bg-indigo-800'
@@ -165,7 +166,9 @@ export default function ProblemStatusCheckbox({
     Ignored: 'bg-red-100 dark:bg-red-900',
     Skipped: 'bg-blue-300 dark:bg-blue-700',
   };
-  const tippyRef = useRef<any>(null);
+  const tippyRef = useRef<
+    Parameters<NonNullable<TippyProps['onCreate']>>[0] | null
+  >(null);
   const showConfetti = useContext(ConfettiContext);
   return (
     <Tippy
@@ -174,7 +177,7 @@ export default function ProblemStatusCheckbox({
         <div className="z-20 w-56">
           <ProgressDropdown
             onProgressSelected={progress => {
-              tippyRef.current.hide();
+              tippyRef.current?.hide();
               setUserProgressOnProblems(problem.uniqueId, progress);
               const solved = x => x == 'Reviewing' || x == 'Solved';
               if (progress == 'Solving' || solved(progress)) {

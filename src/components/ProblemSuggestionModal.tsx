@@ -87,7 +87,7 @@ export default function ProblemSuggestionModal({
       let generatedProblemId = '';
       try {
         generatedProblemId = generateProblemUniqueId(source, name, link);
-      } catch (e) {
+      } catch (_e) {
         alert(
           'Error generating problem ID from URL. Check console for details.'
         );

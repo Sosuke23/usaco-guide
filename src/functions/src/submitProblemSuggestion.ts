@@ -146,8 +146,8 @@ const submitProblemSuggestion = onCall<SubmitProblemSuggestionRequest>(
             branchNameBase + (increment === 0 ? '' : '-' + increment)
           }`
         );
-      } catch (error: any) {
-        if (error.response && error.response.status === 404) {
+      } catch (error: unknown) {
+        if (axios.isAxiosError(error) && error.response?.status === 404) {
           foundEmptyBranch = true;
           break;
         }

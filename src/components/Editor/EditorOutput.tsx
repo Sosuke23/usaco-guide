@@ -7,6 +7,7 @@ import { MarkdownProblemListsProvider } from '../../context/MarkdownProblemLists
 import { ProblemSuggestionModalProvider } from '../../context/ProblemSuggestionModalContext';
 import {
   PROBLEM_DIFFICULTY_OPTIONS,
+  ProblemInfo,
   ProblemMetadata,
 } from '../../models/problem';
 import { formatMarkdown } from '../../utils/prettierFormatter';
@@ -23,7 +24,7 @@ export const EditorOutput = (): JSX.Element => {
   const [
     markdownProblemListsProviderValue,
     setMarkdownProblemListsProviderValue,
-  ] = useState<{ listId: string; problems: any }[]>([]);
+  ] = useState<{ listId: string; problems: ProblemInfo[] }[]>([]);
 
   const markdown: string = activeFile?.markdown ?? '';
   const problems: string = activeFile?.problems ?? '';

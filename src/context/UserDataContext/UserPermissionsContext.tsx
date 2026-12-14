@@ -27,30 +27,28 @@ const UserPermissionsContext = React.createContext<{
   permissions: { [key in UserPermissions]: boolean };
 } | null>(null);
 
-export const UserPermissionsContextProvider = ({ children }) => {
-  const defaultPermissions = {
-    isAdmin: false,
-    canModerate: false,
-    canCreateGroups: false,
-  };
+const DEFAULT_PERMISSIONS: { [key in UserPermissions]: boolean } = {
+  isAdmin: false,
+  canModerate: false,
+  canCreateGroups: false,
+};
 
+export const UserPermissionsContextProvider = ({ children }) => {
   const [permissions, setPermissions] =
-    React.useState<{ [key in UserPermissions]: boolean }>(defaultPermissions);
+    React.useState<{ [key in UserPermissions]: boolean }>(DEFAULT_PERMISSIONS);
   const firebaseUser = useFirebaseUser();
 
   React.useEffect(() => {
     if (firebaseUser?.uid) {
-      (firebaseUser.getIdTokenResult() as any).then(
-        ({ claims }: { claims: { [key in UserPermissions]: boolean } }) => {
-          setPermissions({
-            isAdmin: !!claims.isAdmin,
-            canModerate: !!claims.canModerate,
-            canCreateGroups: !!claims.canCreateGroups,
-          });
-        }
-      );
+      firebaseUser.getIdTokenResult().then(({ claims }) => {
+        setPermissions({
+          isAdmin: !!claims.isAdmin,
+          canModerate: !!claims.canModerate,
+          canCreateGroups: !!claims.canCreateGroups,
+        });
+      });
     } else {
-      setPermissions(defaultPermissions);
+      setPermissions(DEFAULT_PERMISSIONS);
     }
   }, [firebaseUser]);
 

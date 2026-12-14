@@ -6,7 +6,7 @@ interface SetUserClaimsRequest {
   target: string;
   // default true
   merge?: boolean;
-  claims: Record<string, any>;
+  claims: Record<string, unknown>;
 }
 
 export default onCall<SetUserClaimsRequest>(async request => {
@@ -29,7 +29,7 @@ export default onCall<SetUserClaimsRequest>(async request => {
     throw new HttpsError('permission-denied', 'Not an admin!');
   }
 
-  let newClaims: Record<string, any>;
+  let newClaims: Record<string, unknown>;
   if (merge !== false) {
     const targetUser = await auth.getUser(target);
     const oldClaims = targetUser.customClaims ?? {};

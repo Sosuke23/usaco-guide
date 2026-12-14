@@ -7,7 +7,7 @@ export default function EditProblemHintSection({
   onChange,
 }: {
   problem: ProblemData;
-  onChange: (hints: ProblemHint[]) => any;
+  onChange: (hints: ProblemHint[]) => void;
 }) {
   const [isHintModalOpen, setIsHintModalOpen] = React.useState(false);
   const [currentProblemHint, setCurrentProblemHint] =

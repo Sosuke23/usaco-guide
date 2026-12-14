@@ -7,6 +7,7 @@ import {
   doc,
   getFirestore,
   serverTimestamp,
+  UpdateData,
   updateDoc,
   writeBatch,
 } from 'firebase/firestore';
@@ -143,8 +144,7 @@ export function usePostActions(groupId: string) {
         'problems',
         problem.id
       );
-      // no clue why this throws a typescript error without it...
-      batch.update(docRef, problem as any);
+      batch.update(docRef, problem as UpdateData<GroupProblemData>);
       batch.update(
         doc(getFirestore(firebaseApp), 'groups', groupId, 'posts', post.id!),
         {

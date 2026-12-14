@@ -32,7 +32,7 @@ export default function Feedback({ videoId }): JSX.Element {
     getDoc(doc(db, 'videos', videoId, 'feedback', uid)).then(data => {
       setSelected(data.data()?.rating || null);
     });
-  }, [uid, db]);
+  }, [uid, db, videoId]);
 
   // Code to log video feedback to console
   // const group = useActiveGroup();

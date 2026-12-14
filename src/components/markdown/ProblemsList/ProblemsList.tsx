@@ -197,13 +197,14 @@ export function ProblemsList(unannotatedProps: ProblemsListProps): JSX.Element {
           <ProblemsListHeader
             showTags={showTags}
             showDifficulty={showDifficulty}
-            isDivisionTable={props.isDivisionTable}
-            showSolvePercentage={shouldShowSolvePercentage}
-            showPlatinumSolvePercentageMessage={
-              props.isDivisionTable
-                ? props.division === 'Platinum'
-                : (undefined as any)
-            }
+            {...(props.isDivisionTable
+              ? {
+                  isDivisionTable: true,
+                  showSolvePercentage: shouldShowSolvePercentage,
+                  showPlatinumSolvePercentageMessage:
+                    props.division === 'Platinum',
+                }
+              : { isDivisionTable: false })}
           />
         }
       >

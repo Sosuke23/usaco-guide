@@ -116,7 +116,7 @@ export default function PostExportModal(props: {
           problem.isDeleted = false;
           problem.postId = docRef.id;
 
-          batch.set(docRef2, { ...(problem as any) });
+          batch.set(docRef2, { ...problem });
           batch.update(
             doc(getFirestore(firebaseApp), 'groups', key, 'posts', docRef.id),
             {

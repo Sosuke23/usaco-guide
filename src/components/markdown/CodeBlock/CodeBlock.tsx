@@ -338,7 +338,7 @@ class CodeBlock extends React.Component<
           </button>
         ) : null}
         <Highlight
-          Prism={Prism as any}
+          Prism={Prism}
           code={code}
           language={language}
           theme={isDarkMode ? themes.vsDark : themes.vsLight}

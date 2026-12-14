@@ -19,7 +19,7 @@ export default function UserSolutionsTemplate({
 
   React.useEffect(() => {
     if (!problem) router.push('/');
-  }, []);
+  }, [problem, router]);
 
   if (!problem) return null;
 

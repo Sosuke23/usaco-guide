@@ -30,15 +30,14 @@ const Spoiler = ({
 
   let expandCodeBlock = false;
   const arrChildren = React.Children.toArray(children);
-  if (
-    arrChildren.length === 1 &&
-    (arrChildren[0] as any).type?.name === 'pre'
-  ) {
+  const firstChild = arrChildren[0];
+  const firstChildName =
+    React.isValidElement(firstChild) && typeof firstChild.type === 'function'
+      ? firstChild.type.name
+      : undefined;
+  if (arrChildren.length === 1 && firstChildName === 'pre') {
     expandCodeBlock = true;
-  } else if (
-    arrChildren.length === 1 &&
-    (arrChildren[0] as any).type?.name === 'LanguageSection'
-  ) {
+  } else if (arrChildren.length === 1 && firstChildName === 'LanguageSection') {
     // note: this should ideally check each language section to make sure it only has one child
     expandCodeBlock = true;
   }

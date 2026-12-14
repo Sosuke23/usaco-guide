@@ -308,7 +308,7 @@ const getTrailingCodeFromProblemURL = (url: string): number => {
 
 export const getProblemInfo = (
   metadata: ProblemMetadata,
-  ordering?: any
+  ordering?: typeof defaultOrdering
 ): ProblemInfo => {
   // don't cache the ordering import, to make sure it gets re-fetched each time
   if (!ordering) {

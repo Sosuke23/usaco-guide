@@ -70,7 +70,7 @@ export default function EditProblemPage(props: Props) {
 
   React.useEffect(() => {
     if (!problem && originalProblem) editProblem(originalProblem);
-  }, [originalProblem, post]);
+  }, [originalProblem, problem]);
 
   const [canEditPoints, setCanEditPoints] = React.useState(false);
   React.useEffect(() => {
@@ -89,7 +89,7 @@ export default function EditProblemPage(props: Props) {
         setCanEditPoints(true);
       }
     });
-  }, [firebaseApp, postId, problemId]);
+  }, [firebaseApp, groupId, postId, problemId]);
 
   const handleDeleteProblem = () => {
     if (confirm('Are you sure you want to delete this problem?')) {

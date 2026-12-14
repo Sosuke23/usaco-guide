@@ -1,74 +1,61 @@
-import type { compile as mdxCompile } from '@mdx-js/mdx';
+import { TableOfContents } from '../models/module';
+import { ProblemInfo } from '../models/problem';
 
-type ProblemsListEntry = { listId: string; problems: any };
+type ProblemsListEntry = { listId: string; problems: ProblemInfo[] };
 
-type LoadedCompilerDeps = {
-  compile: typeof mdxCompile;
-  rehypeAutolinkHeadings: any;
-  rehypeExternalLinks: any;
-  rehypeRaw: any;
-  rehypeSlug: any;
-  remarkFrontmatter: any;
-  remarkGfm: any;
-  remarkMath: any;
-  remarkMdxFrontmatter: any;
-  customRehypeKatex: any;
-  rehypeSnippets: any;
-  remarkExtractImages: any;
-  remarkToC: any;
-};
+async function importCompilerDeps() {
+  const [
+    { compile },
+    { default: rehypeAutolinkHeadings },
+    { default: rehypeExternalLinks },
+    { default: rehypeRaw },
+    { default: rehypeSlug },
+    { default: remarkFrontmatter },
+    { default: remarkGfm },
+    { default: remarkMath },
+    { default: remarkMdxFrontmatter },
+    { default: customRehypeKatex },
+    { default: rehypeSnippets },
+    { default: remarkExtractImages },
+    { default: remarkToC },
+  ] = await Promise.all([
+    import('@mdx-js/mdx'),
+    import('rehype-autolink-headings'),
+    import('rehype-external-links'),
+    import('rehype-raw'),
+    import('rehype-slug'),
+    import('remark-frontmatter'),
+    import('remark-gfm'),
+    import('remark-math'),
+    import('remark-mdx-frontmatter'),
+    import('../mdx-plugins/rehype-math'),
+    import('../mdx-plugins/rehype-snippets'),
+    import('../mdx-plugins/remark-extract-images'),
+    import('../mdx-plugins/remark-toc'),
+  ]);
 
-let depsPromise: Promise<LoadedCompilerDeps> | null = null;
+  return {
+    compile,
+    rehypeAutolinkHeadings,
+    rehypeExternalLinks,
+    rehypeRaw,
+    rehypeSlug,
+    remarkFrontmatter,
+    remarkGfm,
+    remarkMath,
+    remarkMdxFrontmatter,
+    customRehypeKatex,
+    rehypeSnippets,
+    remarkExtractImages,
+    remarkToC,
+  };
+}
 
-async function loadCompilerDeps(): Promise<LoadedCompilerDeps> {
+let depsPromise: ReturnType<typeof importCompilerDeps> | null = null;
+
+function loadCompilerDeps() {
   if (!depsPromise) {
-    depsPromise = (async () => {
-      const [
-        { compile },
-        { default: rehypeAutolinkHeadings },
-        { default: rehypeExternalLinks },
-        { default: rehypeRaw },
-        { default: rehypeSlug },
-        { default: remarkFrontmatter },
-        { default: remarkGfm },
-        { default: remarkMath },
-        { default: remarkMdxFrontmatter },
-        { default: customRehypeKatex },
-        { default: rehypeSnippets },
-        { default: remarkExtractImages },
-        { default: remarkToC },
-      ] = await Promise.all([
-        import('@mdx-js/mdx'),
-        import('rehype-autolink-headings'),
-        import('rehype-external-links'),
-        import('rehype-raw'),
-        import('rehype-slug'),
-        import('remark-frontmatter'),
-        import('remark-gfm'),
-        import('remark-math'),
-        import('remark-mdx-frontmatter'),
-        import('../mdx-plugins/rehype-math'),
-        import('../mdx-plugins/rehype-snippets'),
-        import('../mdx-plugins/remark-extract-images'),
-        import('../mdx-plugins/remark-toc'),
-      ]);
-
-      return {
-        compile,
-        rehypeAutolinkHeadings,
-        rehypeExternalLinks,
-        rehypeRaw,
-        rehypeSlug,
-        remarkFrontmatter,
-        remarkGfm,
-        remarkMath,
-        remarkMdxFrontmatter,
-        customRehypeKatex,
-        rehypeSnippets,
-        remarkExtractImages,
-        remarkToC,
-      };
-    })();
+    depsPromise = importCompilerDeps();
   }
   return depsPromise;
 }
@@ -97,7 +84,7 @@ export async function compileMdxForEditor({
   const deps = await loadCompilerDeps();
 
   const problemsList = toProblemsList(problems);
-  const tableOfContents: any = {};
+  const tableOfContents: TableOfContents = { cpp: [], java: [], py: [] };
 
   const compiled = await deps.compile(
     markdown.replace(/<!--/g, '{/* ').replace(/-->/g, '*/}'),

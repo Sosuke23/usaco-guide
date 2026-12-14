@@ -2,6 +2,7 @@ import {
   FirebaseSubmission,
   getSubmissionEarnedPoints,
   getSubmissionStatus,
+  getSubmissionTimestampMillis,
   getSubmissionTimestampString,
   ProblemData,
   submissionCircleBorderColor,
@@ -94,7 +95,7 @@ export default function ProblemSubmissionsList({
           key={
             'submissionID' in submission
               ? submission.submissionID
-              : submission.timestamp
+              : getSubmissionTimestampMillis(submission)
           }
         />
       ))}

@@ -19,8 +19,8 @@ export default function GroupPageHeader(props: { group: GroupData }) {
   const ref = useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    const handleClick = (e: any) => {
-      if (ref.current?.contains(e.target)) return;
+    const handleClick = (e: MouseEvent) => {
+      if (ref.current?.contains(e.target as Node)) return;
       setIsActionsOpen(false);
     };
     document.addEventListener('mousedown', handleClick);

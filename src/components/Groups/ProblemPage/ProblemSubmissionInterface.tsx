@@ -68,10 +68,11 @@ export default function ProblemSubmissionInterface({
       const fileReader = new FileReader();
       fileReader.readAsText(file, 'UTF-8');
       fileReader.onload = e => {
-        e.target?.result &&
+        if (e.target?.result) {
           editSubmission({
             sourceCode: e.target.result.toString(),
           });
+        }
       };
     },
   });
@@ -155,8 +156,9 @@ export default function ProblemSubmissionInterface({
         problem.id
       );
       setSubmissionID(submissionID);
-    } catch (error: any) {
-      alert('Failed to submit solution: ' + error.message);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      alert('Failed to submit solution: ' + message);
     }
   };
 

@@ -6,7 +6,7 @@ import importPlugin from 'eslint-plugin-import';
 // .eslintrc.js: ESLint searches *upwards* from the cwd for a flat config, so
 // without one here it finds the repo root's eslint.config.mjs (which extends
 // eslint-config-next) and ignores src/functions' config entirely.
-export default [
+const eslintConfig = [
   { ignores: ['lib/**'] },
   {
     files: ['src/**/*.{ts,tsx}'],
@@ -73,3 +73,5 @@ export default [
     },
   },
 ];
+
+export default eslintConfig;

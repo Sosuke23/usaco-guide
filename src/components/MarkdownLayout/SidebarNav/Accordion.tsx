@@ -9,7 +9,7 @@ export default function Accordion({ label, isActive, children }) {
   );
   useEffect(() => {
     if (isActive) setExpanded(true);
-  }, [isActive]);
+  }, [isActive, setExpanded]);
   return (
     <div
       className={clsx(

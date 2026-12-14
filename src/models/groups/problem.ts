@@ -91,7 +91,7 @@ export type FirebaseSubmission =
       userID: string;
       type: string;
       verdict: string;
-      timestamp: any; // milliseconds
+      timestamp: Timestamp | number; // milliseconds
     }
   | {
       id?: string;
@@ -99,7 +99,7 @@ export type FirebaseSubmission =
       userID: string;
       type: 'submission-link';
       verdict: string;
-      timestamp: any;
+      timestamp: Timestamp | number;
       link: string;
     };
 
@@ -152,8 +152,15 @@ export const submissionCircleBorderColor: {
   Pending: 'bg-gray-100 dark:bg-gray-800',
 };
 
+export const getSubmissionTimestampMillis = (
+  submission: FirebaseSubmission
+): number =>
+  typeof submission?.timestamp === 'number'
+    ? submission.timestamp
+    : (submission?.timestamp?.toMillis() ?? 0);
+
 export const getSubmissionTimestampString = (submission: FirebaseSubmission) =>
-  new Date(submission?.timestamp).toString().substr(0, 24);
+  new Date(getSubmissionTimestampMillis(submission)).toString().substr(0, 24);
 export const getSubmissionStatus = (submission: FirebaseSubmission) => {
   return submission.verdict;
 };

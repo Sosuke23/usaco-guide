@@ -38,13 +38,16 @@ import { useUserPermissions } from '../context/UserDataContext/UserPermissionsCo
 export default function SettingsPage() {
   const router = useRouter();
   const { isAdmin } = useUserPermissions();
-  const tabs = [
-    'general',
-    'profile',
-    'auth',
-    'user-data',
-    ...(isAdmin ? ['admin'] : []),
-  ];
+  const tabs = React.useMemo(
+    () => [
+      'general',
+      'profile',
+      'auth',
+      'user-data',
+      ...(isAdmin ? ['admin'] : []),
+    ],
+    [isAdmin]
+  );
   const [tab, setTab] = React.useReducer((prev, next) => {
     location.replace('#' + next);
     return next;
@@ -61,7 +64,7 @@ export default function SettingsPage() {
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+  }, [tabs]);
 
   return (
     <Layout>

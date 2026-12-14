@@ -3,6 +3,7 @@ import { useContext, useState } from 'react';
 import MODULE_ORDERING, {
   Chapter,
   SECTION_LABELS,
+  SectionID,
 } from '../../../../content/ordering';
 import MarkdownLayoutContext from '../../../context/MarkdownLayoutContext';
 import { MarkdownLayoutSidebarModuleLinkInfo } from '../../../models/module';
@@ -57,7 +58,7 @@ export const SidebarNav = () => {
           <SectionsDropdown
             currentSection={activeSection}
             sidebarNav={true}
-            onSelect={s => setActiveSection(s as any)}
+            onSelect={s => setActiveSection(s as SectionID)}
           />
         </div>
       </div>

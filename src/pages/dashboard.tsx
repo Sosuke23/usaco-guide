@@ -135,7 +135,7 @@ export default function DashboardPage({
           | 'Ignored'
           | 'Reviewing',
       }));
-  }, [userProgressOnModules, showIgnored]);
+  }, [userProgressOnModules, showIgnored, moduleIDToName]);
   const activeProblems: ActiveItem[] = React.useMemo(() => {
     return Object.keys(userProgressOnProblems)
       .filter(
@@ -155,7 +155,7 @@ export default function DashboardPage({
           | 'Skipped'
           | 'Ignored',
       }));
-  }, [userProgressOnProblems, showIgnored]);
+  }, [userProgressOnProblems, showIgnored, problemIDMap]);
 
   const lastViewedSection =
     moduleIDToSectionMap[lastViewedModuleID] || 'general';

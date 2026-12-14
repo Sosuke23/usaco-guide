@@ -21,7 +21,7 @@ export class ModuleLinkInfo {
     public cppOc: number | null = 0,
     public javaOc: number | null = 0,
     public pyOc: number | null = 0,
-    public probs?: any,
+    public probs?: unknown[],
     public gitAuthorTime?: string | null
   ) {
     if (this.id === 'using-this-guide' || this.id === 'working-mdx') {

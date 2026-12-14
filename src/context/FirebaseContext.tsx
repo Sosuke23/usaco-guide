@@ -26,22 +26,22 @@ export const FirebaseProvider = ({ children }) => {
   );
 
   React.useEffect(() => {
-    if (!firebaseApp && typeof window !== 'undefined') {
-      const firebaseApp =
+    if (typeof window !== 'undefined') {
+      const app =
         getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-      setFirebaseApp(firebaseApp);
+      setFirebaseApp(app);
       if (localStorage.getItem('USACO_GUIDE_LONG_POLLING') === 'true') {
         // console.log('Initializing long polling');
-        initializeFirestore(firebaseApp, {
+        initializeFirestore(app, {
           experimentalForceLongPolling: true,
         });
       }
 
       const shouldUseEmulator = false;
       if (shouldUseEmulator) {
-        connectAuthEmulator(getAuth(firebaseApp), 'http://localhost:9099');
-        connectFirestoreEmulator(getFirestore(firebaseApp), 'localhost', 8080);
-        connectFunctionsEmulator(getFunctions(firebaseApp), 'localhost', 5001);
+        connectAuthEmulator(getAuth(app), 'http://localhost:9099');
+        connectFirestoreEmulator(getFirestore(app), 'localhost', 8080);
+        connectFunctionsEmulator(getFunctions(app), 'localhost', 5001);
       }
     }
   }, []);

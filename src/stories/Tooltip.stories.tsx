@@ -116,7 +116,7 @@ const AsteriskTooltipTemplate: StoryFn<
   const [show, setShow] = React.useState<boolean>(false);
   React.useEffect(() => {
     if (ref.current) setShow(true);
-  }, [ref.current]);
+  }, []);
 
   return (
     <div className="my-8" ref={ref}>

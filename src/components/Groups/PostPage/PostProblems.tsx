@@ -88,10 +88,15 @@ export default function PostProblems({
       // that was created before problem ordering was implemented
       setItems(
         problems
-          .sort((a: any, b: any) => {
-            if (a.order === b.order) return a.name < b.name ? -1 : 1;
-            return a.order < b.order ? -1 : 1;
-          })
+          .sort(
+            (
+              a: ProblemData & { order?: number },
+              b: ProblemData & { order?: number }
+            ) => {
+              if (a.order === b.order) return a.name < b.name ? -1 : 1;
+              return (a.order ?? 0) < (b.order ?? 0) ? -1 : 1;
+            }
+          )
           .map(x => x.id)
       );
     } else {

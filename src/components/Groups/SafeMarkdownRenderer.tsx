@@ -120,14 +120,20 @@ const renderers = {
   MATHSPAN,
 };
 
+type ReactMarkdownProps = React.ComponentProps<typeof ReactMarkdown>;
+
 export default function SafeMarkdownRenderer({ children }) {
   return (
     <div className="prose dark:prose-light markdown max-w-none">
       <div className="react-markdown">
         <ReactMarkdown
-          components={renderers as any}
-          remarkPlugins={[gfm as any, remarkMath as any]}
-          rehypePlugins={[customRehypeKatex as any]}
+          components={renderers as unknown as ReactMarkdownProps['components']}
+          remarkPlugins={
+            [gfm, remarkMath] as ReactMarkdownProps['remarkPlugins']
+          }
+          rehypePlugins={
+            [customRehypeKatex] as ReactMarkdownProps['rehypePlugins']
+          }
         >
           {children}
         </ReactMarkdown>

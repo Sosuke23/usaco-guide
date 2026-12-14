@@ -4,6 +4,7 @@ import {
   getDocs,
   getFirestore,
   setDoc,
+  UpdateData,
   updateDoc,
   writeBatch,
 } from 'firebase/firestore';
@@ -172,8 +173,7 @@ export function useGroupActions() {
       const { id: _, ...data } = linkData;
       await updateDoc(
         doc(getFirestore(firebaseApp), 'group-join-links', id),
-        // no clue why this throws a typescript error without it...
-        data as any
+        data as UpdateData<JoinGroupLink>
       );
     },
     updatePostOrdering: async (groupId: string, ordering: string[]) => {

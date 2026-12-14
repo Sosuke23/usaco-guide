@@ -8,7 +8,10 @@ import {
 } from 'firebase/firestore';
 import * as React from 'react';
 import toast from 'react-hot-toast';
-import { FirebaseSubmission } from '../../models/groups/problem';
+import {
+  FirebaseSubmission,
+  getSubmissionTimestampMillis,
+} from '../../models/groups/problem';
 import { useFirebaseApp } from '../useFirebase';
 import { useActiveGroup } from './useActiveGroup';
 
@@ -43,7 +46,11 @@ export default function useUserProblemSubmissions(
               setSubmissions(
                 snap.docs
                   .map(doc => ({ ...doc.data(), id: doc.id }))
-                  .sort((a, b) => b.timestamp - a.timestamp)
+                  .sort(
+                    (a, b) =>
+                      getSubmissionTimestampMillis(b) -
+                      getSubmissionTimestampMillis(a)
+                  )
               );
             },
             error: error => {

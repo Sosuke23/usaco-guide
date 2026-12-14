@@ -39,7 +39,7 @@ export const useSetLastVisitDate = createUserDataMutation(
 
     const changes: {
       localStorageUpdate: Partial<UserData>;
-      firebaseUpdate: Record<string, any>;
+      firebaseUpdate: Record<string, unknown>;
     } = {
       localStorageUpdate: {},
       firebaseUpdate: {},

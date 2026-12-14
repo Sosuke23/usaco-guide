@@ -51,9 +51,20 @@ export default function Selection({
   );
   return (
     <Select
-      onChange={(selection: any) => {
-        const selectedOptions: { label: string; value: string | string[] }[] =
-          isMulti ? selection : selection ? [selection] : [];
+      onChange={(
+        selection:
+          | { label: string; value: string | string[] }
+          | readonly { label: string; value: string | string[] }[]
+          | null
+      ) => {
+        const selectedOptions: readonly {
+          label: string;
+          value: string | string[];
+        }[] = Array.isArray(selection)
+          ? selection
+          : selection
+            ? [selection]
+            : [];
         setIndexUiState(prevIndexUiState => ({
           ...prevIndexUiState,
           refinementList: {

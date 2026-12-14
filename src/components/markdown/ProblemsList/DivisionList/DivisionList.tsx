@@ -327,7 +327,7 @@ export default function DivisionList(): JSX.Element {
     return [...filteredProblems].sort(
       (a, b) => (b.percentageSolved || 0) - (a.percentageSolved || 0)
     );
-  }, [filteredProblems]);
+  }, [filteredProblems, someHavePercent]);
 
   if (isLoading) {
     return <div className="py-4 text-center">Loading problems...</div>;

@@ -12,7 +12,7 @@ import Layout from '../../layout';
 import SEO from '../../seo';
 import TopNavigationBar from '../../TopNavigationBar/TopNavigationBar';
 import Breadcrumbs from '../Breadcrumbs';
-import MarkdownEditor from '../MarkdownEditor';
+import MarkdownEditor, { MarkdownEditorOptions } from '../MarkdownEditor';
 
 const Flatpickr = React.lazy(() => import('react-flatpickr'));
 
@@ -55,7 +55,7 @@ export default function EditPostPage(props) {
     }
   }, [originalPost, post]);
 
-  const options = React.useMemo(
+  const options = React.useMemo<MarkdownEditorOptions>(
     () => ({
       toolbar: [
         'bold',

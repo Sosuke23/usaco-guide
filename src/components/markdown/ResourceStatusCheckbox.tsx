@@ -1,4 +1,4 @@
-import Tippy from '@tippyjs/react';
+import Tippy, { TippyProps } from '@tippyjs/react';
 import { useContext, useRef, useState } from 'react';
 import ConfettiContext from '../../context/ConfettiContext';
 import { useDarkMode } from '../../context/DarkModeContext';
@@ -96,6 +96,7 @@ const ProgressDropdown = ({
       {ResourceProgressOptions.map(progress => (
         <li
           role="option"
+          aria-selected={progress === currentProgress}
           className={`${
             activeProgress === progress
               ? 'bg-indigo-600 text-white dark:bg-indigo-800'
@@ -177,16 +178,18 @@ export default function ResourcestatusCheckbox({
     Skipped: 'bg-blue-300 dark:bg-blue-700',
     Ignored: 'bg-red-100 dark:bg-red-900',
   };
-  const tippyRef = useRef<any>(null);
+  const tippyRef = useRef<
+    Parameters<NonNullable<TippyProps['onCreate']>>[0] | null
+  >(null);
   const showConfetti = useContext(ConfettiContext);
   return (
     <Tippy
-      onCreate={(tippy: any) => (tippyRef.current = tippy)}
+      onCreate={tippy => (tippyRef.current = tippy)}
       content={
         <div className="z-20 w-56">
           <ProgressDropdown
             onProgressSelected={progress => {
-              tippyRef.current.hide();
+              tippyRef.current?.hide();
               setUserProgressOnResources(resource.url!, progress);
               const Practicing = (x: ResourceProgress) =>
                 x == 'Complete' || x == 'Practicing';

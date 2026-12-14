@@ -8,16 +8,24 @@ import {
 import { useFirebaseApp } from '../../hooks/useFirebase';
 import Switch from '../elements/Switch';
 
+interface AdminUserRecord {
+  uid: string;
+  email?: string;
+  displayName?: string;
+  photoURL?: string;
+  disabled: boolean;
+  customClaims?: { [key in UserPermissions]?: boolean };
+}
+
 export default function AdminSettings() {
   const firebaseApp = useFirebaseApp();
 
   const [email, setEmail] = React.useState('');
   const [searching, setSearching] = React.useState(false);
 
-  // the type is actually auth.getUsersResult...
-  const [userData, setUserData] = React.useState<any>(null);
+  const [userData, setUserData] = React.useState<AdminUserRecord | null>(null);
   const [userPermissions, setUserPermissions] = React.useState<
-    { [key in UserPermissions]: boolean } | null
+    { [key in UserPermissions]?: boolean } | null
   >(null);
   const [isUpdating, setIsUpdating] = React.useState(false);
 
@@ -33,21 +41,24 @@ export default function AdminSettings() {
 
     setSearching(true);
     try {
-      const response = await (httpsCallable(
+      const response = await httpsCallable<
+        { users: { email: string }[] },
+        { users: AdminUserRecord[] }
+      >(
         getFunctions(firebaseApp),
         'getUsers'
       )({
         users: [{ email }],
-      }) as any);
+      });
       if (response.data.users.length === 0) {
         toast.error('The user with email ' + email + ' could not be found.');
       } else {
         console.log('Got user: ', response.data.users[0]);
         setUserData(response.data.users[0]);
-        setUserPermissions(response.data.users[0].customClaims);
+        setUserPermissions(response.data.users[0].customClaims ?? null);
       }
-    } catch (e: any) {
-      toast.error(e.message);
+    } catch (e: unknown) {
+      toast.error(e instanceof Error ? e.message : String(e));
     }
 
     setSearching(false);
@@ -55,6 +66,7 @@ export default function AdminSettings() {
 
   const handleUpdateUserPermissions = async e => {
     e.preventDefault();
+    if (!userData) return;
 
     if (!userData.customClaims?.isAdmin && userPermissions?.isAdmin) {
       if (
@@ -83,8 +95,8 @@ export default function AdminSettings() {
         }
       );
       handleSearch(null);
-    } catch (e: any) {
-      toast.error(e.message);
+    } catch (e: unknown) {
+      toast.error(e instanceof Error ? e.message : String(e));
     }
 
     setIsUpdating(false);
@@ -152,7 +164,15 @@ export default function AdminSettings() {
           <div>
             <div className="mb-4 flex items-center">
               <div className="mr-4 shrink-0">
-                <img src={userData.photoURL} className="h-16 w-16 rounded-md" />
+                <img
+                  src={userData.photoURL}
+                  alt={
+                    userData.displayName
+                      ? `${userData.displayName}'s avatar`
+                      : 'User avatar'
+                  }
+                  className="h-16 w-16 rounded-md"
+                />
               </div>
               <div>
                 <h4 className="text-lg font-bold">{userData.displayName}</h4>

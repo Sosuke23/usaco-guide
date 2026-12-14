@@ -34,7 +34,7 @@ export default function useMemberInfoForGroup(group: GroupData) {
         group.memberIds.some(id => !cachedData?.data.find(x => x.uid === id)) ||
         cachedData.data.some(x => !group.memberIds.includes(x.uid))
       ) {
-        httpsCallable<any, any>(
+        httpsCallable<{ groupId: string }, MemberInfo[]>(
           getFunctions(firebaseApp),
           'groups-getMembers'
         )({

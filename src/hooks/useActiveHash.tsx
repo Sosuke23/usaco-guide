@@ -33,7 +33,7 @@ export const useActiveHash = (
         if (el) observer.unobserve(el);
       });
     };
-  }, [itemIds]);
+  }, [itemIds, rootMargin]);
 
   return activeHash;
 };

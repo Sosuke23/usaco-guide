@@ -5,6 +5,7 @@ import {
   DialogTitle,
 } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/solid';
+import { FirebaseError } from 'firebase/app';
 import {
   AuthCredential,
   getAuth,
@@ -33,7 +34,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({
   const forceFirebaseUserRerender = useForceFirebaseUserRerender();
   const [isSigningIn, setIsSigningIn] = React.useState(false);
   const [isLinking, setIsLinking] = React.useState(false);
-  const [error, setError] = React.useState<any>(null);
+  const [error, setError] = React.useState<{ code?: string } | null>(null);
   const [email, setEmail] = React.useState('');
   const [credential, setCredential] = React.useState<AuthCredential | null>(
     null
@@ -55,7 +56,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({
           setEmail(e.customData.email);
           setCredential(credential);
         } else {
-          setError(e);
+          setError(e instanceof FirebaseError ? e : { code: String(e) });
         }
       })
       .finally(() => {
@@ -76,7 +77,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({
           setEmail(e.customData.email);
           setCredential(credential);
         } else {
-          setError(e);
+          setError(e instanceof FirebaseError ? e : { code: String(e) });
         }
       })
       .finally(() => {
@@ -110,7 +111,7 @@ export const SignInModal: React.FC<SignInModalProps> = ({
 
       onClose();
     } catch (e) {
-      setError(e);
+      setError(e instanceof FirebaseError ? e : { code: String(e) });
       console.log(e);
     } finally {
       setIsLinking(false);

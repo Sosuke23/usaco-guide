@@ -23,7 +23,7 @@ export default function GroupLeaderboardPage(): JSX.Element {
         posts.find(post => post.id === postId)
       )
       .filter(post => post?.type === 'assignment' && post.isPublished);
-  }, [posts]);
+  }, [posts, activeGroup.groupData]);
 
   const fullWidth = assignments && assignments.length > 10;
 

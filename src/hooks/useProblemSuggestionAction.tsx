@@ -30,10 +30,10 @@ export default function useProblemSuggestionAction() {
       if (!firebaseApp) {
         throw new Error('Too fast! Please wait ten seconds and try again.');
       }
-      const submitProblemSuggestion = httpsCallable<any, any>(
-        getFunctions(firebaseApp),
-        'submitProblemSuggestion'
-      );
+      const submitProblemSuggestion = httpsCallable<
+        Record<string, unknown>,
+        string
+      >(getFunctions(firebaseApp), 'submitProblemSuggestion');
       return submitProblemSuggestion({
         name,
         link,

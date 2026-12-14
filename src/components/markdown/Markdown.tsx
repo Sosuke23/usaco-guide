@@ -4,7 +4,7 @@ import * as React from 'react';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
 import { components } from './MDXComponents';
 
-const Markdown = (props: { body: any }) => {
+const Markdown = (props: { body: string }) => {
   const mdxComponent = new Function(props.body)({
     Fragment,
     jsx,

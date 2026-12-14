@@ -21,7 +21,7 @@ const ModuleConfetti = (props, ref) => {
   const { height, width } = useWindowDimensions();
   const [show, setShow] = useState(false);
 
-  const confettiRef = useRef<any>(null);
+  const confettiRef = useRef<React.ComponentRef<typeof Confetti> | null>(null);
 
   useImperativeHandle(ref, () => ({
     showConfetti: () => {

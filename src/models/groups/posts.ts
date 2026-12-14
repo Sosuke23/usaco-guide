@@ -1,6 +1,10 @@
 import dayjs from 'dayjs';
 import { Timestamp } from 'firebase/firestore';
-import { FirebaseSubmission, ProblemData } from './problem';
+import {
+  FirebaseSubmission,
+  getSubmissionTimestampMillis,
+  ProblemData,
+} from './problem';
 
 export type PostData = {
   id?: string;
@@ -57,7 +61,7 @@ export const getPostDueDateString = (post: PostData) =>
 export const getTotalPointsFromProblems = (problems: ProblemData[]) =>
   problems.reduce((acc, cur) => acc + cur.points, 0);
 export const getSubmissionTimestampString = (submission: FirebaseSubmission) =>
-  dayjs(submission?.timestamp?.toDate()).format('MMMM DD h:mma');
+  dayjs(getSubmissionTimestampMillis(submission)).format('MMMM DD h:mma');
 export const getSubmissionStatus = (submission: FirebaseSubmission) => {
   return submission.verdict;
 };

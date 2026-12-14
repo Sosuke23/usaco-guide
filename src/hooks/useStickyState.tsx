@@ -2,7 +2,7 @@ import * as React from 'react';
 import { throttle } from 'throttle-debounce';
 // source: https://joshwcomeau.com/react/persisting-react-state-in-localstorage/
 // modified to support ssr and throttling
-const saveToLocalStorage = (key: string, value: any) =>
+const saveToLocalStorage = (key: string, value: unknown) =>
   window.localStorage.setItem(key, JSON.stringify(value));
 /**
  * Mimics useState, except persists across sessions via localstorage
@@ -27,7 +27,7 @@ export default function useStickyState<S>(
   );
   const initialRender = React.useRef(true);
   const [throttledSaveToLocalStorage] = React.useState<
-    throttle<(key: string, value: any) => void>
+    throttle<(key: string, value: S) => void>
   >(() =>
     throttle(throttleAmt, (k, v) => {
       console.log('throttled ', v);

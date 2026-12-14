@@ -2,10 +2,16 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { siteMetadata } from '../../next.config';
 
+interface MetaTag {
+  name?: string;
+  property?: string;
+  content: string;
+}
+
 interface SEOProps {
   description?: string;
   lang?: string;
-  meta?: any[];
+  meta?: MetaTag[];
   title: string;
   image?: {
     src: string;
@@ -36,7 +42,7 @@ const SEO: React.FC<SEOProps> = ({
 
   const fullImageUrl = `${siteUrl}${metaImage.src}`;
 
-  const metaTags = [
+  const metaTags: MetaTag[] = [
     {
       name: 'description',
       content: metaDescription,

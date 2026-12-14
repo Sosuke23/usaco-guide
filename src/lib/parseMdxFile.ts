@@ -15,6 +15,7 @@ import customRehypeKatex from '../mdx-plugins/rehype-math';
 import rehypeSnippets from '../mdx-plugins/rehype-snippets';
 import remarkExtractImages from '../mdx-plugins/remark-extract-images';
 import remarkToC from '../mdx-plugins/remark-toc';
+import { TableOfContents } from '../models/module';
 import { MdxContent, MdxFrontmatter } from '../types/content';
 
 export async function parseMdxFile(filePath: string): Promise<MdxContent> {
@@ -22,7 +23,7 @@ export async function parseMdxFile(filePath: string): Promise<MdxContent> {
   const fileContent = await readFile(filePath, 'utf-8');
   const { content, data: frontmatter } = matter(fileContent);
   const mdast: { data: Root } = { data: null };
-  const tableOfContents: any = {};
+  const tableOfContents: TableOfContents = { cpp: [], java: [], py: [] };
 
   let compiledResult;
   try {

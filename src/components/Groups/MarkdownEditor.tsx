@@ -3,6 +3,10 @@ import { useDarkMode } from '../../context/DarkModeContext';
 
 const SimpleMDE = React.lazy(() => import('react-simplemde-editor'));
 
+export type MarkdownEditorOptions = React.ComponentProps<
+  typeof SimpleMDE
+>['options'];
+
 export default function MarkdownEditor({
   value,
   onChange,
@@ -10,7 +14,7 @@ export default function MarkdownEditor({
 }: {
   value: string;
   onChange: (value: string) => void;
-  options?: any;
+  options?: MarkdownEditorOptions;
 }) {
   const darkMode = useDarkMode();
   return (

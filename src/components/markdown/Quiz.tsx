@@ -120,7 +120,7 @@ const QuizQuestion = props => {
       }
     });
     setCorrectAnswers(correctAnswers);
-  }, []);
+  }, [props.children, setCorrectAnswers]);
 
   let num = 0;
   const answerChoices = React.Children.map(props.children, child => {

@@ -9,6 +9,12 @@ import { v4 as uuidv4 } from 'uuid';
 import { ProblemHint } from '../../../models/groups/problem';
 import MarkdownEditor from '../MarkdownEditor';
 
+const createDefaultHint = (): ProblemHint => ({
+  id: uuidv4(),
+  name: '',
+  body: '',
+});
+
 export default function EditProblemHintModal({
   isOpen,
   onClose,
@@ -20,16 +26,13 @@ export default function EditProblemHintModal({
   onSave: (hint: ProblemHint | null) => void;
   hint: ProblemHint | null;
 }) {
-  const defaultHint: ProblemHint = {
-    id: uuidv4(),
-    name: '',
-    body: '',
-  };
-  const [hint, setHint] = React.useState<ProblemHint>(defaultHint);
+  const [hint, setHint] = React.useState<ProblemHint>(
+    () => initialHint || createDefaultHint()
+  );
   const [isFullyOpen, setIsFullyOpen] = React.useState(false);
 
   React.useEffect(() => {
-    setHint(initialHint || defaultHint);
+    setHint(initialHint || createDefaultHint());
   }, [initialHint]);
 
   React.useEffect(() => {
@@ -52,7 +55,7 @@ export default function EditProblemHintModal({
   const handleSubmit = e => {
     e.preventDefault();
     onSave(hint);
-    setHint(defaultHint);
+    setHint(createDefaultHint());
     onClose();
   };
 

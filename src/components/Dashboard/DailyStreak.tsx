@@ -17,7 +17,7 @@ const ComeBackTimer = ({ tomorrowMilliseconds }) => {
       setMilliseconds(Math.max(0, tomorrowMilliseconds - Date.now()));
     }, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [tomorrowMilliseconds]);
 
   const ms = Math.max(0, milliseconds); // Clamp to zero
   const days = Math.floor(ms / 1000 / 60 / 60 / 24);

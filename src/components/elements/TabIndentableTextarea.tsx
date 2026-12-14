@@ -12,12 +12,13 @@ export default function TabIndentableTextarea(
   const ref = React.useRef<HTMLTextAreaElement | null>(null);
 
   React.useEffect(() => {
-    if (ref.current) {
+    const el = ref.current;
+    if (el) {
       // https://stackoverflow.com/questions/6637341/use-tab-to-indent-in-textarea
       const handleKeydown: (
         this: HTMLTextAreaElement,
         ev: KeyboardEvent
-      ) => any = function (e) {
+      ) => void = function (e) {
         if (e.key == 'Tab') {
           e.preventDefault();
           const start = this.selectionStart;
@@ -31,14 +32,12 @@ export default function TabIndentableTextarea(
           this.selectionStart = this.selectionEnd = start + 1;
         }
       };
-      ref.current.addEventListener('keydown', handleKeydown);
+      el.addEventListener('keydown', handleKeydown);
       return () => {
-        if (ref.current) {
-          ref.current.removeEventListener('keydown', handleKeydown);
-        }
+        el.removeEventListener('keydown', handleKeydown);
       };
     }
-  }, [ref.current]);
+  }, []);
 
   return <textarea {...props} ref={ref} />;
 }

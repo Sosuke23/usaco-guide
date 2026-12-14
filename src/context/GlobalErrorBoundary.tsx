@@ -2,7 +2,7 @@ import * as React from 'react';
 
 export default class GlobalErrorBoundary extends React.Component<
   { children: React.ReactNode },
-  { hasError: boolean; error: Error | null; info: any }
+  { hasError: boolean; error: Error | null; info: React.ErrorInfo | null }
 > {
   constructor(props) {
     super(props);

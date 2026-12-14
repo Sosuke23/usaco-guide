@@ -22,6 +22,7 @@ import {
   FirebaseSubmission,
   getSubmissionEarnedPoints,
   getSubmissionStatus,
+  getSubmissionTimestampMillis,
   getSubmissionTimestampString,
   GroupProblemData,
   submissionCircleBorderColor,
@@ -242,7 +243,10 @@ export default function MemberDetail({ member }: { member: MemberInfo }) {
       );
       const submissions = snap.docs
         .map(doc => ({ ...doc.data(), id: doc.id }) as FirebaseSubmission)
-        .sort((a, b) => b.timestamp - a.timestamp);
+        .sort(
+          (a, b) =>
+            getSubmissionTimestampMillis(b) - getSubmissionTimestampMillis(a)
+        );
       setSubmissionsByProblemKey(old => ({
         ...old,
         [problemKey]: submissions,

@@ -11,11 +11,12 @@ export default onCall<submitToProblemArgs>(async request => {
   let keyData;
   try {
     keyData = await getJoinKeyData(key);
-  } catch (e: any) {
+  } catch (e: unknown) {
+    const err = e as { errorCode?: string; message?: string };
     return {
       success: false,
-      errorCode: e.errorCode,
-      message: e.message,
+      errorCode: err.errorCode,
+      message: err.message,
     };
   }
 
