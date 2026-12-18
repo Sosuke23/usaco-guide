@@ -166,7 +166,7 @@ export default function TopNavigationBar({
               >
                 <div className="flex items-center space-x-1.5 sm:hidden">
                   <LogoSquare className="h-10 w-10" />
-                  <ChristmasTree className="h-7 w-7 shrink-0" />
+                  <ChristmasTree className="h-7 w-auto shrink-0" />
                 </div>
                 <div className={'hidden h-9 sm:block'}>
                   <Logo />
