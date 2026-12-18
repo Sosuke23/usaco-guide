@@ -13,7 +13,6 @@ import 'tippy.js/animations/scale-subtle.css';
 import 'tippy.js/dist/tippy.css';
 import 'tippy.js/themes/material.css';
 import '../components/Dashboard/heatmap-styles.css';
-import Snowfall from '../components/Snowfall';
 import { BlindModeProvider } from '../context/BlindModeContext';
 import { DarkModeProvider } from '../context/DarkModeProvider';
 import { EditorContext } from '../context/EditorContext';
@@ -76,7 +75,6 @@ export default function App({ Component, pageProps }: AppProps) {
                 <UserGroupsProvider>
                   <BlindModeProvider>
                     <EditorContext.Provider value={{ inEditor: false }}>
-                      <Snowfall />
                       <Component {...pageProps} />
                     </EditorContext.Provider>
                   </BlindModeProvider>
