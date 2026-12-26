@@ -196,7 +196,11 @@ export default function ProblemSolutions({
         {langArr.map(sectionLang => {
           const filteredSubmissions = publicSolutions.filter(submission => {
             return (
+<<<<<<< HEAD
               submission.language === sectionLang &&
+=======
+              submission.language == sectionLang &&
+>>>>>>> 2e66fd22e3f2f0f290db0a82b690cc5ab0bdaa34
               !filter.isProfane(submission.solutionCode) &&
               !filter.isProfane(submission.userName ?? 'Unknown User')
             );

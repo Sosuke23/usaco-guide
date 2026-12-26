@@ -11,7 +11,7 @@ export default function DesktopSidebar() {
   if (isDesktopSidebarHidden) {
     return (
       <button
-        className="dark:bg-dark-surface fixed top-2 left-2 z-10 hidden rounded-md border border-gray-200 bg-white p-2 text-gray-400 shadow-sm transition duration-150 ease-in-out hover:text-gray-600 lg:block dark:border-gray-800 dark:hover:text-gray-300"
+        className="dark:bg-dark-surface fixed top-2 left-2 z-10 hidden rounded-md border border-gray-200 bg-white p-2 text-gray-400 shadow-sm transition duration-150 ease-in-out hover:text-gray-600 lg:block dark:border-gray-800 dark:hover:text-gray-300 print:hidden"
         aria-label="Show sidebar (Ctrl + Shift + S)"
         title="Show sidebar (Ctrl + Shift + S)"
         onClick={() => setIsDesktopSidebarHidden(false)}
@@ -33,7 +33,7 @@ export default function DesktopSidebar() {
 
   return (
     <div
-      className="fixed top-0 bottom-0 left-0 z-10 hidden lg:block"
+      className="fixed top-0 bottom-0 left-0 z-10 hidden lg:block print:hidden"
       style={{ width: '20rem' }}
     >
       <div
@@ -41,9 +41,9 @@ export default function DesktopSidebar() {
         style={{ width: '20rem' }}
       >
         <div className="flex h-0 grow flex-col pt-5">
-          <div className="flex shrink-0 items-center px-4 pb-2">
+          <div className="flex shrink-0 items-center px-2.5 pb-2">
             <Link className="flex flex-1 items-center" href="/dashboard/">
-              <Logo />
+              <Logo treeClassName="h-8 w-auto shrink-0" />
             </Link>
             <button
               className="rounded-md p-1 text-gray-400 transition duration-150 ease-in-out hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
